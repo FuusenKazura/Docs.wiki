@@ -1,1 +1,1 @@
-Welcome to the Kazura wiki!
+ある程度まとまって固まったらドキュメントをきれいに出力すると嬉しそう
