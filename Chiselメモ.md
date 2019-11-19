@@ -2,9 +2,7 @@
 
 - Chiselの位置づけは複雑だけど、高位合成系ではなくどちらかというとVerilogトランスパイラ。いろいろメリットはあるけど、わたしは強力なモジュールシステムの存在がうれしい。
 - FIRRTLはVerilogを出力する上でのバックエンドと中間表現を指す。今回は意識しなくて良いのかな？
-
 - だいたいはChisel公式のWikiを読めば解決するはず。
-
 - [公式サイト](https://www.chisel-lang.org/)
 - [API Documentation](https://www.chisel-lang.org/api/latest/)
 - [Wiki](https://github.com/freechipsproject/chisel3/wiki/Short-Users-Guide-to-Chisel)
