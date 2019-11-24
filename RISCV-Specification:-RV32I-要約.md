@@ -1,4 +1,4 @@
-## RV32I
+## Ver 2.1
 
 ![](https://i.imgur.com/A1IdidK.png)
 
