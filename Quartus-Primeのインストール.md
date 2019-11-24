@@ -1,14 +1,22 @@
-ちょっと詰まったので。
+- QuartusはHDLを回路情報に変換したり、書き込んだりできるツールチェイン
+- AlteraのFPGAはコレを使ってコードを書き込む
 
-## Ubuntu
+## Ubuntu 
 
-
-# GUIでインストールしようとするとちょっと動きが怪しい。私は `/home/eliza/.local/bin/intelFPGA_lite/18.1` にインストールした。
+### Quartus Prime Liteのインストール
+ 
+- [ここ](http://fpgasoftware.intel.com/18.1/?edition=lite&platform=linux)からダウンロードした。
+- GUIでインストールしようとするとちょっと動きが怪しいのでテキストモードでインストール。
+- 私は `/home/eliza/.local/bin/intelFPGA_lite/18.1` にインストールした。
+- いい感じにパスを通そう
 
 ```bash
 ./setup.sh --mode text 
 ```
 
+### libpng12.so.0
+
+- このままでは必要なライブラリが欠けていたのでlibpng12.so.0をインストール
 - libpng12.so.0をインストール
 - [ここ](https://askubuntu.com/questions/978294/how-to-fix-libpng12-so-0-cannot-open-shared-object-file-no-such-file-or-direc)を参照した。
 
