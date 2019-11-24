@@ -1,0 +1,64 @@
+- こうすることでテスト時に外部からモジュールを挿入できるのでテストが楽
+- 例としてAにBを注入する例を定義してみせる。
+
+## Bundle
+
+- ChiselにはBundleというInterfaceを定義する機能がある。
+
+``` scala
+class ChildIO extends Bundle {
+  val in = Input(UInt(32.W))
+  val out = Output(UInt(32.W))
+}
+```
+
+## HasIOトレイト
+
+- コイツはモジュールがM型のIOポートを備えていることを保証するために使う
+
+``` scala
+// M型のIO Interfaceを備えたModuleを定義するためのモジュール
+trait HasIO[M <: Record] extends Module {
+  val io: M
+}
+```
+
+## 子モジュール
+
+- `HasIO[RegFileIO]` で `RegFileIO` 型のIO Interfaceを備えていることを明示
+
+```scala
+class Child extends HasIO[ChildIO] {
+  val io: RegFileIO = IO(new RegFileIO)
+  val cnt = RegInit(0.U(32.W))
+  cnt := cnt + io.in
+  io.out := cnt
+}
+```
+
+## 親モジュール
+
+- `HasIO[Child]` 型のIO Interfaceを備えたモジュールを受け取ることを定義
+- Chiselはインスタンス化の際に環境のコンテクストで回路を生成するので、Class型を受け取って内部でインスタンス化している。
+
+``` scala
+class Parent[M <: HasIO[ChildIO]](RF: Class[M]) extends Module {
+  val io = IO(new Bundle {
+    val in = Input(UInt(32.W))
+    val out = Output(UInt(32.W))
+  })
+  val child = Module(RF.newInstance())
+  child.io.in := in
+  child.io.out := out
+}
+```
+
+## 生成
+
+- このままだとパラメタライズできないので薄いWrapperでも作るか考えている。
+
+```scala
+object Main extends App {
+  chisel3.Driver.execute(Array[String](), () => new Parent(classOf[Child]))
+}
+```
