@@ -5,6 +5,7 @@
 ## Bundle
 
 - ChiselにはBundleというInterfaceを定義する機能がある。
+- まずはChildモジュールのIO Interfaceを定義する
 
 ``` scala
 class ChildIO extends Bundle {
@@ -18,8 +19,7 @@ class ChildIO extends Bundle {
 - コイツはモジュールがM型のIOポートを備えていることを保証するために使う
 
 ``` scala
-// M型のIO Interfaceを備えたModuleを定義するためのモジュール
-trait HasIO[M <: Record] extends Module {
+trait HasIO[M <: Record] {
   val io: M
 }
 ```
@@ -29,7 +29,7 @@ trait HasIO[M <: Record] extends Module {
 - `HasIO[RegFileIO]` で `RegFileIO` 型のIO Interfaceを備えていることを明示
 
 ```scala
-class Child extends HasIO[ChildIO] {
+class Child extends Module with HasIO[ChildIO] {
   val io: RegFileIO = IO(new RegFileIO)
   val cnt = RegInit(0.U(32.W))
   cnt := cnt + io.in
