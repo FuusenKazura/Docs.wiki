@@ -64,12 +64,10 @@ object Main extends App {
 }
 ```
 
-***
-
 ## 余談
 
 - Parentのコンストラクタの引数をimplicitにすることでコードが簡潔になる？
-
+- 正直これが簡潔かどうか議論の余地がある
 
 ``` scala
 class Parent[M <: Module with HasIO[ChildIO]](implicit val RF: ClassTag[M]) extends Module {
