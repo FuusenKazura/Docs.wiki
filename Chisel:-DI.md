@@ -63,3 +63,28 @@ object Main extends App {
   chisel3.Driver.execute(Array[String](), () => new Parent(classOf[Child]))
 }
 ```
+
+***
+
+## 余談
+
+- Parentのコンストラクタの引数をimplicitにすることでコードが簡潔になる？
+
+
+``` scala
+class Parent[M <: Module with HasIO[ChildIO]](implicit val RF: ClassTag[M]) extends Module {
+  val io = IO(new Bundle {
+    val in = Input(UInt(32.W))
+    val out = Output(UInt(32.W))
+  })
+  val child = Module(M.runtimeClass.newInstance().asInstanceOf[M])
+  child.io.in := in
+  child.io.out := out
+}
+```
+
+```
+object Main extends App {
+  chisel3.Driver.execute(Array[String](), () => new Parent[Child])
+}
+```
