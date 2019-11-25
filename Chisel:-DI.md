@@ -83,7 +83,7 @@ class Parent[M <: Module with HasIO[ChildIO]](implicit val RF: ClassTag[M]) exte
 }
 ```
 
-```
+```scala
 object Main extends App {
   chisel3.Driver.execute(Array[String](), () => new Parent[Child])
 }
