@@ -43,7 +43,7 @@ class Child extends Module with HasIO[ChildIO] {
 - Chiselはインスタンス化の際に環境のコンテクストで回路を生成するので、Class型を受け取って内部でインスタンス化している。
 
 ``` scala
-class Parent[M <: HasIO[ChildIO]](RF: Class[M]) extends Module {
+class Parent[M <: Module with HasIO[ChildIO]](RF: Class[M]) extends Module {
   val io = IO(new Bundle {
     val in = Input(UInt(32.W))
     val out = Output(UInt(32.W))
