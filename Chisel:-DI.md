@@ -68,6 +68,7 @@ object Main extends App {
 
 - Parentのコンストラクタの引数をimplicitにすることでコードが簡潔になる？
 - 正直これが簡潔かどうか議論の余地がある
+- implicitでかさんで地獄になった上に、DIしたい場面があまりなかったので不必要な気がしてきた
 
 ``` scala
 class Parent[M <: Module with HasIO[ChildIO]](implicit val RF: ClassTag[M]) extends Module {
